@@ -49,7 +49,7 @@ VptreeParam <- function(distance=c("Euclidean", "Manhattan", "Cosine")) {
 }
 
 #' @export
-VptreeIndex <- function(ptr, names) {
+VptreeIndex <- function(ptr, names, ...) {
     new("VptreeIndex", ptr=ptr, names=names)
 }
 

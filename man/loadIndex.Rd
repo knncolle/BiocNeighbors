@@ -7,8 +7,8 @@
 loadIndex(dir, ...)
 }
 \arguments{
-\item{dir}{String containing the path to a directory in which the original index was saved.
-This should be the same as the argument passed to \code{\link{saveIndex}}.}
+\item{dir}{String containing the path to a directory in which the original index was saved,
+see the argument of the same name in \code{?\link{saveIndex}}.}
 
 \item{...}{Additional arguments passed to specific methods.}
 }
@@ -21,7 +21,7 @@ Load a \linkS4class{BiocNeighborIndex} object from its on-disk representation ba
 \details{
 As discussed in \code{\link{saveIndex}}, it is expected that the on-disk representation is loaded in the same R environment that was used to save it.
 
-Developers are directed to \code{\link{getLoadGenericIndexRegistry}} to add loading functions for their own search algorithms.
+Developers can use \code{\link{registerLoadIndexFunction}} to add loading functions for their own search algorithms.
 }
 \examples{
 Y <- matrix(rnorm(100000), ncol=20)

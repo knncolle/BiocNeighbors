@@ -2,14 +2,14 @@
 #'
 #' Load a \linkS4class{BiocNeighborIndex} object from its on-disk representation back into the current R session. 
 #'
-#' @param dir String containing the path to a directory in which the original index was saved.
-#' This should be the same as the argument passed to \code{\link{saveIndex}}.
+#' @param dir String containing the path to a directory in which the original index was saved,
+#' see the argument of the same name in \code{?\link{saveIndex}}.
 #' @param ... Additional arguments passed to specific methods.
 #'
 #' @details
 #' As discussed in \code{\link{saveIndex}}, it is expected that the on-disk representation is loaded in the same R environment that was used to save it.
 #'
-#' Developers are directed to \code{\link{getLoadGenericIndexRegistry}} to add loading functions for their own search algorithms.
+#' Developers can use \code{\link{registerLoadIndexFunction}} to add loading functions for their own search algorithms.
 #'
 #' @return A \linkS4class{BiocNeighborIndex} object, created from files inside \code{dir}.
 #'
@@ -48,7 +48,7 @@ loadIndex <- function(dir, ...) {
         algo <- readLines(file.path(dir, "INDEX", "ALGORITHM"), warn=FALSE)
     }
 
-    loading.globals$generic[[algo]](out, names)
+    loading.globals$generic[[algo]](out, names, ...)
 }
 
 #' Load indices from extension packages
@@ -56,8 +56,13 @@ loadIndex <- function(dir, ...) {
 #' Extend \code{\link{loadIndex}} to work with algorithms from \pkg{BiocNeighbors} extension packages.
 #' 
 #' @param name String containing the name of the neighbor search algorithm, e.g., \code{"knncolle::Vptree"}.
-#' @param class Function that accepts a single argument (the external pointer to a \code{knncolle::Prebuilt} instance)
-#' and returns an instance of the appropriate \linkS4class{BiocNeighborGenericIndex} subclass.
+#' @param class Class constructor function that accepts the following arguments:
+#' \itemize{
+#' \item An external pointer to a \code{knncolle::Prebuilt} instance.
+#' \item A character vector of names of observations, or \code{NULL} if no names are present.
+#' \item Any number of additional arguments from \code{...} in \code{\link{loadIndex}}, possibly ignored.
+#' }
+#' This should return an instance of the appropriate \linkS4class{BiocNeighborGenericIndex} subclass.
 #' @param fun Function that accepts a directory path (see \code{\link{loadIndex}}) plus any number of additional arguments via \code{...},
 #' and returns an instance of the \linkS4class{BiocNeighborIndex} subclass corresponding to \code{name}.
 #'

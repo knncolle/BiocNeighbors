@@ -62,6 +62,8 @@ exportMethods(saveIndex)
 exportMethods(show)
 import(methods)
 importFrom(Rcpp,sourceCpp)
-importFrom(methods,new)
-importFrom(methods,show)
+importFrom(methods,
+  new,
+  show
+)
 useDynLib(BiocNeighbors)

@@ -15,8 +15,13 @@ registerLoadIndexFunction(name, fun)
 \arguments{
 \item{name}{String containing the name of the neighbor search algorithm, e.g., \code{"knncolle::Vptree"}.}
 
-\item{class}{Function that accepts a single argument (the external pointer to a \code{knncolle::Prebuilt} instance)
-and returns an instance of the appropriate \linkS4class{BiocNeighborGenericIndex} subclass.}
+\item{class}{Class constructor function that accepts the following arguments:
+\itemize{
+\item An external pointer to a \code{knncolle::Prebuilt} instance.
+\item A character vector of names of observations, or \code{NULL} if no names are present.
+\item Any number of additional arguments from \code{...} in \code{\link{loadIndex}}, possibly ignored.
+}
+This should return an instance of the appropriate \linkS4class{BiocNeighborGenericIndex} subclass.}
 
 \item{fun}{Function that accepts a directory path (see \code{\link{loadIndex}}) plus any number of additional arguments via \code{...},
 and returns an instance of the \linkS4class{BiocNeighborIndex} subclass corresponding to \code{name}.}

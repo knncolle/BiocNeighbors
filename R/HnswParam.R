@@ -88,7 +88,7 @@ setMethod("show", "HnswParam", function(object) {
 })
 
 #' @export
-HnswIndex <- function(ptr, names) {
+HnswIndex <- function(ptr, names, ...) {
     new("HnswIndex", ptr=ptr, names=names)
 }
 

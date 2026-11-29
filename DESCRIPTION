@@ -33,4 +33,4 @@ BugReports: https://github.com/knncolle/BiocNeighbors/issues
 VignetteBuilder: knitr
 SystemRequirements: C++17
 Encoding: UTF-8
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.1

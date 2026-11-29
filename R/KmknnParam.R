@@ -48,7 +48,7 @@ KmknnParam <- function(..., distance=c("Euclidean", "Manhattan", "Cosine")) {
 }
 
 #' @export
-KmknnIndex <- function(ptr, names) {
+KmknnIndex <- function(ptr, names, ...) {
     new("KmknnIndex", ptr=ptr, names=names)
 }
 
