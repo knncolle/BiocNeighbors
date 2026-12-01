@@ -55,3 +55,18 @@ setGeneric("queryDistanceFromIndex", signature="BNINDEX", function(BNINDEX, quer
 setGeneric("saveIndex", signature="BNINDEX", function(BNINDEX, dir, ...) {
     standardGeneric("saveIndex");
 })
+
+#' @export
+setGeneric("numObservations", signature="BNINDEX", function(BNINDEX) {
+    standardGeneric("numObservations")
+})
+
+#' @export
+setGeneric("numDimensions", signature="BNINDEX", function(BNINDEX) {
+    standardGeneric("numDimensions")
+})
+
+#' @export
+setGeneric("observationNames", signature="BNINDEX", function(BNINDEX) {
+    standardGeneric("observationNames")
+})

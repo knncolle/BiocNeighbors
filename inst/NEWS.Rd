@@ -2,6 +2,11 @@
 \title{BiocNeighbors News}
 \encoding{UTF-8}
 
+\section{Version 2.10.0}{\itemize{
+\item Added the \code{numObservations()}, \code{numDimensions()} and \code{observationNames()} generics,
+to extract some simple properties from a BiocNeighborIndex obejct.
+}}
+
 \section{Version 2.8.0}{\itemize{
 \item Added \code{findResultsToMatrix()}, \code{findResultsToHits()}, \code{queryResultsToMatrix()} and \code{queryResultsToHits()},
 which convert the results of \code{findKNN()} to more amenable formats.
