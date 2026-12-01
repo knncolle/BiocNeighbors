@@ -1,18 +1,22 @@
 #include "Rcpp.h"
+#include "sanisizer/sanisizer.hpp"
+
 #include <algorithm>
 #include <vector>
 
+#include "utils.h"
+
 //[[Rcpp::export(rng=false)]]
 Rcpp::List find_mutual_nns (Rcpp::IntegerMatrix left, Rcpp::IntegerMatrix right) {
-    int right_obs = right.ncol();
-    int right_k = right.nrow();
+    const auto right_obs = right.ncol();
+    const auto right_k = right.nrow();
     std::vector<int> sortedR(right.begin(), right.end());
 
     // Sorting the elements on the right.
     auto sIt = sortedR.begin();
-    for (int r = 0; r < right_obs; ++r) {
+    for (I<decltype(right_obs)> r = 0; r < right_obs; ++r) {
         auto sEnd = sIt;
-        for (int i = 0; i < right_k; ++i) {
+        for (I<decltype(right_k)> i = 0; i < right_k; ++i) {
             --(*sEnd); // make it 0-indexed.
             ++sEnd;
         }
@@ -21,12 +25,13 @@ Rcpp::List find_mutual_nns (Rcpp::IntegerMatrix left, Rcpp::IntegerMatrix right)
     }
 
     std::vector<int> mutualL, mutualR;
-    std::vector<int> unsearched_offset(right_obs);
+    auto unsearched_offset = sanisizer::create<std::vector<int> >(right_obs);
 
     // Running through the elements on the left, and doing a binary search for
     // the presence of the left neighbor in each of its right neighbor's
     // nearest lists.
-    for (int l = 0, left_obs = left.ncol(); l < left_obs; ++l) {
+    const int left_obs = sanisizer::cast<int>(left.ncol());
+    for (int l = 0; l < left_obs; ++l) {
         auto curcol = left.column(l);
 
         for (auto curval0 : curcol) {
@@ -36,7 +41,7 @@ Rcpp::List find_mutual_nns (Rcpp::IntegerMatrix left, Rcpp::IntegerMatrix right)
                 continue;
             }
 
-            auto startIt = sortedR.begin() + right_k * static_cast<size_t>(curval); // cast to size_t to avoid overflow.
+            auto startIt = sortedR.begin() + sanisizer::product_unsafe<std::size_t>(right_k, curval);
             auto endIt = startIt + right_k;
             auto closest = std::lower_bound(startIt + already_searched, endIt, l); // '+ already_searched' allows us to skip the neighbors processed by earlier 'l'.
 

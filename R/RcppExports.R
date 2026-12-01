@@ -21,20 +21,32 @@ generic_num_obs <- function(prebuilt_ptr) {
     .Call('_BiocNeighbors_generic_num_obs', PACKAGE = 'BiocNeighbors', prebuilt_ptr)
 }
 
-generic_find_knn <- function(prebuilt_ptr, num_neighbors, force_variable_neighbors, chosen, num_threads, last_distance_only, report_index, report_distance) {
-    .Call('_BiocNeighbors_generic_find_knn', PACKAGE = 'BiocNeighbors', prebuilt_ptr, num_neighbors, force_variable_neighbors, chosen, num_threads, last_distance_only, report_index, report_distance)
-}
-
-generic_query_knn <- function(prebuilt_ptr, query, num_neighbors, force_variable_neighbors, num_threads, last_distance_only, report_index, report_distance, fail_nonfinite) {
-    .Call('_BiocNeighbors_generic_query_knn', PACKAGE = 'BiocNeighbors', prebuilt_ptr, query, num_neighbors, force_variable_neighbors, num_threads, last_distance_only, report_index, report_distance, fail_nonfinite)
+generic_num_dim <- function(prebuilt_ptr) {
+    .Call('_BiocNeighbors_generic_num_dim', PACKAGE = 'BiocNeighbors', prebuilt_ptr)
 }
 
 generic_find_all <- function(prebuilt_ptr, chosen, thresholds, num_threads, report_index, report_distance) {
     .Call('_BiocNeighbors_generic_find_all', PACKAGE = 'BiocNeighbors', prebuilt_ptr, chosen, thresholds, num_threads, report_index, report_distance)
 }
 
-generic_query_all <- function(prebuilt_ptr, query, thresholds, num_threads, report_index, report_distance, fail_nonfinite) {
-    .Call('_BiocNeighbors_generic_query_all', PACKAGE = 'BiocNeighbors', prebuilt_ptr, query, thresholds, num_threads, report_index, report_distance, fail_nonfinite)
+generic_find_knn <- function(prebuilt_ptr, num_neighbors, force_variable_neighbors, chosen, num_threads, last_distance_only, report_index, report_distance) {
+    .Call('_BiocNeighbors_generic_find_knn', PACKAGE = 'BiocNeighbors', prebuilt_ptr, num_neighbors, force_variable_neighbors, chosen, num_threads, last_distance_only, report_index, report_distance)
+}
+
+generic_query_all_simple <- function(prebuilt_ptr, query, thresholds, num_threads, report_index, report_distance, fail_nonfinite) {
+    .Call('_BiocNeighbors_generic_query_all_simple', PACKAGE = 'BiocNeighbors', prebuilt_ptr, query, thresholds, num_threads, report_index, report_distance, fail_nonfinite)
+}
+
+generic_query_all_tatami <- function(prebuilt_ptr, query, thresholds, num_threads, report_index, report_distance, fail_nonfinite) {
+    .Call('_BiocNeighbors_generic_query_all_tatami', PACKAGE = 'BiocNeighbors', prebuilt_ptr, query, thresholds, num_threads, report_index, report_distance, fail_nonfinite)
+}
+
+generic_query_knn_simple <- function(prebuilt_ptr, query, num_neighbors, force_variable_neighbors, num_threads, last_distance_only, report_index, report_distance, fail_nonfinite) {
+    .Call('_BiocNeighbors_generic_query_knn_simple', PACKAGE = 'BiocNeighbors', prebuilt_ptr, query, num_neighbors, force_variable_neighbors, num_threads, last_distance_only, report_index, report_distance, fail_nonfinite)
+}
+
+generic_query_knn_tatami <- function(prebuilt_ptr, query, num_neighbors, force_variable_neighbors, num_threads, last_distance_only, report_index, report_distance, fail_nonfinite) {
+    .Call('_BiocNeighbors_generic_query_knn_tatami', PACKAGE = 'BiocNeighbors', prebuilt_ptr, query, num_neighbors, force_variable_neighbors, num_threads, last_distance_only, report_index, report_distance, fail_nonfinite)
 }
 
 generic_save_index <- function(prebuilt_ptr, prefix) {

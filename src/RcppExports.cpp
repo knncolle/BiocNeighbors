@@ -66,38 +66,13 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
-// generic_find_knn
-SEXP generic_find_knn(SEXP prebuilt_ptr, Rcpp::IntegerVector num_neighbors, bool force_variable_neighbors, Rcpp::Nullable<Rcpp::IntegerVector> chosen, int num_threads, bool last_distance_only, bool report_index, bool report_distance);
-RcppExport SEXP _BiocNeighbors_generic_find_knn(SEXP prebuilt_ptrSEXP, SEXP num_neighborsSEXP, SEXP force_variable_neighborsSEXP, SEXP chosenSEXP, SEXP num_threadsSEXP, SEXP last_distance_onlySEXP, SEXP report_indexSEXP, SEXP report_distanceSEXP) {
+// generic_num_dim
+int generic_num_dim(SEXP prebuilt_ptr);
+RcppExport SEXP _BiocNeighbors_generic_num_dim(SEXP prebuilt_ptrSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< SEXP >::type prebuilt_ptr(prebuilt_ptrSEXP);
-    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type num_neighbors(num_neighborsSEXP);
-    Rcpp::traits::input_parameter< bool >::type force_variable_neighbors(force_variable_neighborsSEXP);
-    Rcpp::traits::input_parameter< Rcpp::Nullable<Rcpp::IntegerVector> >::type chosen(chosenSEXP);
-    Rcpp::traits::input_parameter< int >::type num_threads(num_threadsSEXP);
-    Rcpp::traits::input_parameter< bool >::type last_distance_only(last_distance_onlySEXP);
-    Rcpp::traits::input_parameter< bool >::type report_index(report_indexSEXP);
-    Rcpp::traits::input_parameter< bool >::type report_distance(report_distanceSEXP);
-    rcpp_result_gen = Rcpp::wrap(generic_find_knn(prebuilt_ptr, num_neighbors, force_variable_neighbors, chosen, num_threads, last_distance_only, report_index, report_distance));
-    return rcpp_result_gen;
-END_RCPP
-}
-// generic_query_knn
-SEXP generic_query_knn(SEXP prebuilt_ptr, SEXP query, Rcpp::IntegerVector num_neighbors, bool force_variable_neighbors, int num_threads, bool last_distance_only, bool report_index, bool report_distance, bool fail_nonfinite);
-RcppExport SEXP _BiocNeighbors_generic_query_knn(SEXP prebuilt_ptrSEXP, SEXP querySEXP, SEXP num_neighborsSEXP, SEXP force_variable_neighborsSEXP, SEXP num_threadsSEXP, SEXP last_distance_onlySEXP, SEXP report_indexSEXP, SEXP report_distanceSEXP, SEXP fail_nonfiniteSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::traits::input_parameter< SEXP >::type prebuilt_ptr(prebuilt_ptrSEXP);
-    Rcpp::traits::input_parameter< SEXP >::type query(querySEXP);
-    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type num_neighbors(num_neighborsSEXP);
-    Rcpp::traits::input_parameter< bool >::type force_variable_neighbors(force_variable_neighborsSEXP);
-    Rcpp::traits::input_parameter< int >::type num_threads(num_threadsSEXP);
-    Rcpp::traits::input_parameter< bool >::type last_distance_only(last_distance_onlySEXP);
-    Rcpp::traits::input_parameter< bool >::type report_index(report_indexSEXP);
-    Rcpp::traits::input_parameter< bool >::type report_distance(report_distanceSEXP);
-    Rcpp::traits::input_parameter< bool >::type fail_nonfinite(fail_nonfiniteSEXP);
-    rcpp_result_gen = Rcpp::wrap(generic_query_knn(prebuilt_ptr, query, num_neighbors, force_variable_neighbors, num_threads, last_distance_only, report_index, report_distance, fail_nonfinite));
+    rcpp_result_gen = Rcpp::wrap(generic_num_dim(prebuilt_ptr));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -116,9 +91,42 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
-// generic_query_all
-SEXP generic_query_all(SEXP prebuilt_ptr, SEXP query, Rcpp::NumericVector thresholds, int num_threads, bool report_index, bool report_distance, bool fail_nonfinite);
-RcppExport SEXP _BiocNeighbors_generic_query_all(SEXP prebuilt_ptrSEXP, SEXP querySEXP, SEXP thresholdsSEXP, SEXP num_threadsSEXP, SEXP report_indexSEXP, SEXP report_distanceSEXP, SEXP fail_nonfiniteSEXP) {
+// generic_find_knn
+SEXP generic_find_knn(SEXP prebuilt_ptr, Rcpp::IntegerVector num_neighbors, bool force_variable_neighbors, Rcpp::Nullable<Rcpp::IntegerVector> chosen, int num_threads, bool last_distance_only, bool report_index, bool report_distance);
+RcppExport SEXP _BiocNeighbors_generic_find_knn(SEXP prebuilt_ptrSEXP, SEXP num_neighborsSEXP, SEXP force_variable_neighborsSEXP, SEXP chosenSEXP, SEXP num_threadsSEXP, SEXP last_distance_onlySEXP, SEXP report_indexSEXP, SEXP report_distanceSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< SEXP >::type prebuilt_ptr(prebuilt_ptrSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type num_neighbors(num_neighborsSEXP);
+    Rcpp::traits::input_parameter< bool >::type force_variable_neighbors(force_variable_neighborsSEXP);
+    Rcpp::traits::input_parameter< Rcpp::Nullable<Rcpp::IntegerVector> >::type chosen(chosenSEXP);
+    Rcpp::traits::input_parameter< int >::type num_threads(num_threadsSEXP);
+    Rcpp::traits::input_parameter< bool >::type last_distance_only(last_distance_onlySEXP);
+    Rcpp::traits::input_parameter< bool >::type report_index(report_indexSEXP);
+    Rcpp::traits::input_parameter< bool >::type report_distance(report_distanceSEXP);
+    rcpp_result_gen = Rcpp::wrap(generic_find_knn(prebuilt_ptr, num_neighbors, force_variable_neighbors, chosen, num_threads, last_distance_only, report_index, report_distance));
+    return rcpp_result_gen;
+END_RCPP
+}
+// generic_query_all_simple
+SEXP generic_query_all_simple(SEXP prebuilt_ptr, Rcpp::NumericMatrix query, Rcpp::NumericVector thresholds, int num_threads, bool report_index, bool report_distance, bool fail_nonfinite);
+RcppExport SEXP _BiocNeighbors_generic_query_all_simple(SEXP prebuilt_ptrSEXP, SEXP querySEXP, SEXP thresholdsSEXP, SEXP num_threadsSEXP, SEXP report_indexSEXP, SEXP report_distanceSEXP, SEXP fail_nonfiniteSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< SEXP >::type prebuilt_ptr(prebuilt_ptrSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type query(querySEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type thresholds(thresholdsSEXP);
+    Rcpp::traits::input_parameter< int >::type num_threads(num_threadsSEXP);
+    Rcpp::traits::input_parameter< bool >::type report_index(report_indexSEXP);
+    Rcpp::traits::input_parameter< bool >::type report_distance(report_distanceSEXP);
+    Rcpp::traits::input_parameter< bool >::type fail_nonfinite(fail_nonfiniteSEXP);
+    rcpp_result_gen = Rcpp::wrap(generic_query_all_simple(prebuilt_ptr, query, thresholds, num_threads, report_index, report_distance, fail_nonfinite));
+    return rcpp_result_gen;
+END_RCPP
+}
+// generic_query_all_tatami
+SEXP generic_query_all_tatami(SEXP prebuilt_ptr, SEXP query, Rcpp::NumericVector thresholds, int num_threads, bool report_index, bool report_distance, bool fail_nonfinite);
+RcppExport SEXP _BiocNeighbors_generic_query_all_tatami(SEXP prebuilt_ptrSEXP, SEXP querySEXP, SEXP thresholdsSEXP, SEXP num_threadsSEXP, SEXP report_indexSEXP, SEXP report_distanceSEXP, SEXP fail_nonfiniteSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< SEXP >::type prebuilt_ptr(prebuilt_ptrSEXP);
@@ -128,7 +136,43 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< bool >::type report_index(report_indexSEXP);
     Rcpp::traits::input_parameter< bool >::type report_distance(report_distanceSEXP);
     Rcpp::traits::input_parameter< bool >::type fail_nonfinite(fail_nonfiniteSEXP);
-    rcpp_result_gen = Rcpp::wrap(generic_query_all(prebuilt_ptr, query, thresholds, num_threads, report_index, report_distance, fail_nonfinite));
+    rcpp_result_gen = Rcpp::wrap(generic_query_all_tatami(prebuilt_ptr, query, thresholds, num_threads, report_index, report_distance, fail_nonfinite));
+    return rcpp_result_gen;
+END_RCPP
+}
+// generic_query_knn_simple
+SEXP generic_query_knn_simple(SEXP prebuilt_ptr, Rcpp::NumericMatrix query, Rcpp::IntegerVector num_neighbors, bool force_variable_neighbors, int num_threads, bool last_distance_only, bool report_index, bool report_distance, bool fail_nonfinite);
+RcppExport SEXP _BiocNeighbors_generic_query_knn_simple(SEXP prebuilt_ptrSEXP, SEXP querySEXP, SEXP num_neighborsSEXP, SEXP force_variable_neighborsSEXP, SEXP num_threadsSEXP, SEXP last_distance_onlySEXP, SEXP report_indexSEXP, SEXP report_distanceSEXP, SEXP fail_nonfiniteSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< SEXP >::type prebuilt_ptr(prebuilt_ptrSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type query(querySEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type num_neighbors(num_neighborsSEXP);
+    Rcpp::traits::input_parameter< bool >::type force_variable_neighbors(force_variable_neighborsSEXP);
+    Rcpp::traits::input_parameter< int >::type num_threads(num_threadsSEXP);
+    Rcpp::traits::input_parameter< bool >::type last_distance_only(last_distance_onlySEXP);
+    Rcpp::traits::input_parameter< bool >::type report_index(report_indexSEXP);
+    Rcpp::traits::input_parameter< bool >::type report_distance(report_distanceSEXP);
+    Rcpp::traits::input_parameter< bool >::type fail_nonfinite(fail_nonfiniteSEXP);
+    rcpp_result_gen = Rcpp::wrap(generic_query_knn_simple(prebuilt_ptr, query, num_neighbors, force_variable_neighbors, num_threads, last_distance_only, report_index, report_distance, fail_nonfinite));
+    return rcpp_result_gen;
+END_RCPP
+}
+// generic_query_knn_tatami
+SEXP generic_query_knn_tatami(SEXP prebuilt_ptr, SEXP query, Rcpp::IntegerVector num_neighbors, bool force_variable_neighbors, int num_threads, bool last_distance_only, bool report_index, bool report_distance, bool fail_nonfinite);
+RcppExport SEXP _BiocNeighbors_generic_query_knn_tatami(SEXP prebuilt_ptrSEXP, SEXP querySEXP, SEXP num_neighborsSEXP, SEXP force_variable_neighborsSEXP, SEXP num_threadsSEXP, SEXP last_distance_onlySEXP, SEXP report_indexSEXP, SEXP report_distanceSEXP, SEXP fail_nonfiniteSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< SEXP >::type prebuilt_ptr(prebuilt_ptrSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type query(querySEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type num_neighbors(num_neighborsSEXP);
+    Rcpp::traits::input_parameter< bool >::type force_variable_neighbors(force_variable_neighborsSEXP);
+    Rcpp::traits::input_parameter< int >::type num_threads(num_threadsSEXP);
+    Rcpp::traits::input_parameter< bool >::type last_distance_only(last_distance_onlySEXP);
+    Rcpp::traits::input_parameter< bool >::type report_index(report_indexSEXP);
+    Rcpp::traits::input_parameter< bool >::type report_distance(report_distanceSEXP);
+    Rcpp::traits::input_parameter< bool >::type fail_nonfinite(fail_nonfiniteSEXP);
+    rcpp_result_gen = Rcpp::wrap(generic_query_knn_tatami(prebuilt_ptr, query, num_neighbors, force_variable_neighbors, num_threads, last_distance_only, report_index, report_distance, fail_nonfinite));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -211,10 +255,13 @@ static const R_CallMethodDef CallEntries[] = {
     {"_BiocNeighbors_find_mutual_nns", (DL_FUNC) &_BiocNeighbors_find_mutual_nns, 2},
     {"_BiocNeighbors_generic_build", (DL_FUNC) &_BiocNeighbors_generic_build, 3},
     {"_BiocNeighbors_generic_num_obs", (DL_FUNC) &_BiocNeighbors_generic_num_obs, 1},
-    {"_BiocNeighbors_generic_find_knn", (DL_FUNC) &_BiocNeighbors_generic_find_knn, 8},
-    {"_BiocNeighbors_generic_query_knn", (DL_FUNC) &_BiocNeighbors_generic_query_knn, 9},
+    {"_BiocNeighbors_generic_num_dim", (DL_FUNC) &_BiocNeighbors_generic_num_dim, 1},
     {"_BiocNeighbors_generic_find_all", (DL_FUNC) &_BiocNeighbors_generic_find_all, 6},
-    {"_BiocNeighbors_generic_query_all", (DL_FUNC) &_BiocNeighbors_generic_query_all, 7},
+    {"_BiocNeighbors_generic_find_knn", (DL_FUNC) &_BiocNeighbors_generic_find_knn, 8},
+    {"_BiocNeighbors_generic_query_all_simple", (DL_FUNC) &_BiocNeighbors_generic_query_all_simple, 7},
+    {"_BiocNeighbors_generic_query_all_tatami", (DL_FUNC) &_BiocNeighbors_generic_query_all_tatami, 7},
+    {"_BiocNeighbors_generic_query_knn_simple", (DL_FUNC) &_BiocNeighbors_generic_query_knn_simple, 9},
+    {"_BiocNeighbors_generic_query_knn_tatami", (DL_FUNC) &_BiocNeighbors_generic_query_knn_tatami, 9},
     {"_BiocNeighbors_generic_save_index", (DL_FUNC) &_BiocNeighbors_generic_save_index, 2},
     {"_BiocNeighbors_hnsw_builder", (DL_FUNC) &_BiocNeighbors_hnsw_builder, 4},
     {"_BiocNeighbors_kmknn_builder", (DL_FUNC) &_BiocNeighbors_kmknn_builder, 1},

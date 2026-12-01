@@ -72,11 +72,15 @@ setMethod("queryNeighborsFromIndex", "BiocNeighborGenericIndex", function(
     .check.nonfinite=TRUE
 ) {
     query <- .transpose_and_subset(query, transposed, subset=subset)
-    if (!is.matrix(query)) {
+
+    if (is.matrix(query)) {
+        fun <- generic_query_all_simple
+    } else {
+        fun <- generic_query_all_tatami
         query <- beachmat::initializeCpp(query)
     }
 
-    output <- generic_query_all(
+    output <- fun(
         BNINDEX@ptr,
         query=query,
         thresholds=threshold,

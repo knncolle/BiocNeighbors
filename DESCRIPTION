@@ -1,6 +1,6 @@
 Package: BiocNeighbors
-Version: 2.9.0
-Date: 2026-08-21
+Version: 2.9.1
+Date: 2026-12-01
 Title: Nearest Neighbor Detection for Bioconductor Packages
 Authors@R: c(person("Aaron", "Lun", role=c("aut", "cre", "cph"), email="infinite.monkeys.with.keyboards@gmail.com"))
 Imports: 

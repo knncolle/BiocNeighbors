@@ -9,24 +9,40 @@
 
 //[[Rcpp::export(rng=false)]]
 SEXP kmknn_builder(std::string distance) {
-    knncolle_kmknn::KmknnOptions<int, double, double> opt;
+    knncolle_kmknn::KmknnOptions<BiocNeighbors::Index, BiocNeighbors::Data, BiocNeighbors::Distance> opt;
 
     if (distance == "Manhattan") {
-        auto distfun = std::make_shared<knncolle::ManhattanDistance<double, double> >();
-        auto copy = distfun;
-        return BiocNeighbors::BuilderPointer(new knncolle_kmknn::KmknnBuilder<int, double, double>(std::move(distfun), std::move(copy), opt));
-
-    } else if (distance == "Euclidean") {
-        auto distfun = std::make_shared<knncolle::EuclideanDistance<double, double> >();
-        auto copy = distfun;
-        return BiocNeighbors::BuilderPointer(new knncolle_kmknn::KmknnBuilder<int, double, double>(std::move(distfun), std::move(copy), opt));
-
-    } else if (distance == "Cosine") {
-        auto distfun = std::make_shared<knncolle::EuclideanDistance<double, double> >();
+        auto distfun = std::make_shared<knncolle::ManhattanDistance<BiocNeighbors::Data, BiocNeighbors::Distance> >();
         auto copy = distfun;
         return BiocNeighbors::BuilderPointer(
-            new knncolle::L2NormalizedBuilder<int, double, double, double>(
-                std::make_shared<knncolle_kmknn::KmknnBuilder<int, double, double> >(std::move(distfun), std::move(copy), opt)
+            new knncolle_kmknn::KmknnBuilder<BiocNeighbors::Index, BiocNeighbors::Data, BiocNeighbors::Distance>(   
+                std::move(distfun),
+                std::move(copy),
+                opt
+            )
+        );
+
+    } else if (distance == "Euclidean") {
+        auto distfun = std::make_shared<knncolle::EuclideanDistance<BiocNeighbors::Data, BiocNeighbors::Distance> >();
+        auto copy = distfun;
+        return BiocNeighbors::BuilderPointer(
+            new knncolle_kmknn::KmknnBuilder<BiocNeighbors::Index, BiocNeighbors::Data, BiocNeighbors::Distance>(
+                std::move(distfun),
+                std::move(copy),
+                opt
+            )
+        );
+
+    } else if (distance == "Cosine") {
+        auto distfun = std::make_shared<knncolle::EuclideanDistance<BiocNeighbors::Data, BiocNeighbors::Distance> >();
+        auto copy = distfun;
+        return BiocNeighbors::BuilderPointer(
+            new knncolle::L2NormalizedBuilder<BiocNeighbors::Index, BiocNeighbors::Data, BiocNeighbors::Distance, BiocNeighbors::Data>(
+                std::make_shared<knncolle_kmknn::KmknnBuilder<BiocNeighbors::Index, BiocNeighbors::Data, BiocNeighbors::Distance> >(
+                    std::move(distfun),
+                    std::move(copy),
+                    opt
+                )
             )
         );
 
